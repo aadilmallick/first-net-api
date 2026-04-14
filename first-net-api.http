@@ -1,0 +1,46 @@
+@first_net_api_HostAddress = http://localhost:5187
+
+GET {{first_net_api_HostAddress}}/employees/
+Accept: application/json
+
+###
+GET {{first_net_api_HostAddress}}/employees/4
+
+###
+POST {{first_net_api_HostAddress}}/employees/
+Content-Type: application/json
+
+{
+    "firstName": "Alice",
+    "lastName": "Smith"
+}
+
+###
+GET {{first_net_api_HostAddress}}/ollama/models
+
+### Example of a request to the Ollama API to generate text using a model
+POST {{first_net_api_HostAddress}}/ollama/quick-generate
+Content-Type: application/json
+
+{
+    "ModelName": "nemotron-3-nano:4b",
+    "Prompt": "Hi how are you doing?"
+}
+
+### Example of a request to the Ollama API of summarization
+POST {{first_net_api_HostAddress}}/ollama/summarize
+Content-Type: application/json
+
+{
+    "ModelName": "nemotron-3-nano:4b",
+    "Prompt": "Loss of zeal—feeling numb, flat, or indifferent about life—can be caused by many things (burnout, depression, prolonged stress, grief, medical conditions, life drift). The path back to energy and meaning combines practical behavior changes, mindset shifts, and targeted professional help when needed. Below is a compact, actionable plan you can start immediately and adapt across weeks."
+}
+
+### Example of a request to the Ollama API of humanization
+POST {{first_net_api_HostAddress}}/ollama/humanize
+Content-Type: application/json
+
+{
+    "ModelName": "nemotron-3-nano:4b",
+    "Prompt": "Loss of zeal—feeling numb, flat, or indifferent about life—can be caused by many things (burnout, depression, prolonged stress, grief, medical conditions, life drift). The path back to energy and meaning combines practical behavior changes, mindset shifts, and targeted professional help when needed. Below is a compact, actionable plan you can start immediately and adapt across weeks."
+}
